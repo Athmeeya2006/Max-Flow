@@ -1,0 +1,35 @@
+======================================================================
+  IMAGE SEGMENTATION METRICS - EDMONDS-KARP ALGORITHM (PYTHON)
+======================================================================
+
+Input Configuration:
+  Input image: ./../data/Football.jpg
+  Output image: ./output/Football_output.png
+  Smoothness: 50
+  Max dimension: 80
+
+Image Details:
+  Filename: Football.jpg
+  Dimensions: 80 × 79
+  Total pixels: 6,320
+
+Segmentation Results:
+  Maximum flow: 116131
+  Min-cut value: 116131 (by max-flow min-cut theorem)
+  Foreground pixels: 4,861 (76.9%)
+  Background pixels: 1,459 (23.1%)
+
+Performance Metrics:
+  Graph construction time: 0.801 seconds
+  Max-flow computation time: 2.338 seconds
+  Min-cut extraction time: 0.001 seconds
+  Total processing time: 3.141 seconds
+
+Graph Statistics:
+  Total nodes: 6,322 (pixels + source + sink)
+  Approximate edges: ~25,280
+  Edge types:
+    - Terminal edges: source→pixels and pixels→sink
+    - Neighbor edges: horizontal and vertical pixel connections
+
+======================================================================

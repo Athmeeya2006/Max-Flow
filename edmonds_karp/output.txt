@@ -1,0 +1,195 @@
+================================================================================
+EDMONDS-KARP ALGORITHM - BENCHMARK RESULTS
+================================================================================
+
+Run Date: Thu Nov 20 10:02:11 PM IST 2025
+
+================================================================================
+CATEGORY: DENSE
+================================================================================
+
+Dataset: DENSE_0050.txt
+  Nodes: 50, Edges: 670
+  Maximum Flow: 5162
+  Runtime: 1.44 ms
+  Memory: 12.81 MB
+  Status: SUCCESS
+
+Dataset: DENSE_0100.txt
+  Nodes: 100, Edges: 2666
+  Maximum Flow: 9541
+  Runtime: 9.96 ms
+  Memory: 12.54 MB
+  Status: SUCCESS
+
+Dataset: DENSE_0200.txt
+  Nodes: 200, Edges: 10198
+  Maximum Flow: 19965
+  Runtime: 33.32 ms
+  Memory: 13.45 MB
+  Status: SUCCESS
+
+
+================================================================================
+CATEGORY: SPARSE
+================================================================================
+
+Dataset: SPARSE_0500.txt
+  Nodes: 500, Edges: 1512
+  Maximum Flow: 1358
+  Runtime: 2.45 ms
+  Memory: 13.11 MB
+  Status: SUCCESS
+
+Dataset: SPARSE_1000.txt
+  Nodes: 1000, Edges: 3012
+  Maximum Flow: 1267
+  Runtime: 4.12 ms
+  Memory: 13.35 MB
+  Status: SUCCESS
+
+Dataset: SPARSE_2000.txt
+  Nodes: 2000, Edges: 6012
+  Maximum Flow: 1198
+  Runtime: 5.25 ms
+  Memory: 13.33 MB
+  Status: SUCCESS
+
+
+================================================================================
+CATEGORY: BIPARTITE
+================================================================================
+
+Dataset: BIPARTITE_1000x4000.txt
+  Nodes: 5002, Edges: 8966
+  Maximum Flow: 1000
+  Runtime: 506.91 ms
+  Memory: 15.32 MB
+  Status: SUCCESS
+
+Dataset: BIPARTITE_250x1000.txt
+  Nodes: 1252, Edges: 2234
+  Maximum Flow: 250
+  Runtime: 23.77 ms
+  Memory: 13.38 MB
+  Status: SUCCESS
+
+Dataset: BIPARTITE_500x2000.txt
+  Nodes: 2502, Edges: 4520
+  Maximum Flow: 500
+  Runtime: 109.79 ms
+  Memory: 14.12 MB
+  Status: SUCCESS
+
+
+================================================================================
+CATEGORY: GRID
+================================================================================
+
+Dataset: GRID_20x20.txt
+  Nodes: 400, Edges: 859
+  Maximum Flow: 53
+  Runtime: 2.67 ms
+  Memory: 12.90 MB
+  Status: SUCCESS
+
+Dataset: GRID_30x30.txt
+  Nodes: 900, Edges: 1990
+  Maximum Flow: 64
+  Runtime: 13.13 ms
+  Memory: 13.27 MB
+  Status: SUCCESS
+
+Dataset: GRID_40x40.txt
+  Nodes: 1600, Edges: 3531
+  Maximum Flow: 50
+  Runtime: 13.56 ms
+  Memory: 13.89 MB
+  Status: SUCCESS
+
+
+================================================================================
+CATEGORY: LONGPATH
+================================================================================
+
+Dataset: LONGPATH_0100.txt
+  Nodes: 100, Edges: 200
+  Maximum Flow: 150
+  Runtime: 0.14 ms
+  Memory: 12.61 MB
+  Status: SUCCESS
+
+Dataset: LONGPATH_0200.txt
+  Nodes: 200, Edges: 400
+  Maximum Flow: 150
+  Runtime: 0.25 ms
+  Memory: 13.00 MB
+  Status: SUCCESS
+
+Dataset: LONGPATH_0500.txt
+  Nodes: 500, Edges: 1000
+  Maximum Flow: 150
+  Runtime: 0.71 ms
+  Memory: 12.68 MB
+  Status: SUCCESS
+
+
+================================================================================
+CATEGORY: MULTISTAGE
+================================================================================
+
+Dataset: MULTISTAGE_10x10.txt
+  Nodes: 100, Edges: 929
+  Maximum Flow: 550
+  Runtime: 4.81 ms
+  Memory: 13.02 MB
+  Status: SUCCESS
+
+Dataset: MULTISTAGE_5x20.txt
+  Nodes: 100, Edges: 1639
+  Maximum Flow: 2010
+  Runtime: 52.02 ms
+  Memory: 12.92 MB
+  Status: SUCCESS
+
+Dataset: MULTISTAGE_7x15.txt
+  Nodes: 105, Edges: 1384
+  Maximum Flow: 1225
+  Runtime: 40.15 ms
+  Memory: 12.92 MB
+  Status: SUCCESS
+
+
+================================================================================
+CATEGORY: RANDOM_DAG
+================================================================================
+
+Dataset: RANDOM_DAG_0100.txt
+  Nodes: 100, Edges: 245
+  Maximum Flow: 535
+  Runtime: 0.63 ms
+  Memory: 12.86 MB
+  Status: SUCCESS
+
+Dataset: RANDOM_DAG_0300.txt
+  Nodes: 300, Edges: 2272
+  Maximum Flow: 985
+  Runtime: 2.55 ms
+  Memory: 13.04 MB
+  Status: SUCCESS
+
+Dataset: RANDOM_DAG_0500.txt
+  Nodes: 500, Edges: 6240
+  Maximum Flow: 1932
+  Runtime: 8.05 ms
+  Memory: 13.63 MB
+  Status: SUCCESS
+
+
+================================================================================
+SUMMARY
+================================================================================
+Total Tests: 21
+Successful: 21
+Failed: 0
+

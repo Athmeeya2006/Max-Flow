@@ -1,0 +1,336 @@
+================================================================================
+AIRLINE PILOT SCHEDULING - EDMONDS-KARP ALGORITHM
+================================================================================
+
+SUMMARY
+--------------------------------------------------------------------------------
+Total Flights: 1000
+Available Pilots: 250
+Staffed Flights: 250
+Unstaffed Flights: 750
+Staffing Rate: 25.00%
+Execution Time: 129.15 ms
+
+================================================================================
+AIRLINE SCHEDULE - PILOT ASSIGNMENTS
+================================================================================
+
+No.   Pilot                     Flight     Route           Aircraft             Departure 
+--------------------------------------------------------------------------------
+1     Pilot_8                   AA1051     BWI→CLT         BOEING 737-700       1228      
+2     Pilot_220                 AA1162     PDX→LAX         MCDONNELL DOUGLAS MD-90 2202      
+3     Pilot_236                 AA1324     TPA→PHL         BOEING 737-800       2210      
+4     Pilot_214                 AA1395     SAN→AUS         BOEING 777-200       1045      
+5     Pilot_105                 AA1843     LGA→MDW         BOEING 787-9         1644      
+6     Pilot_178                 AA2111     EWR→DEN         EMBRAER E175         1628      
+7     Pilot_223                 AA2129     BOS→MCO         AIRBUS A320-200      1219      
+8     Pilot_123                 AA2408     DEN→LGA         BOEING 777-200       0421      
+9     Pilot_190                 AA2740     PHL→CLT         AIRBUS A321-200      1733      
+10    Pilot_181                 AA2894     CLT→DEN         BOEING 737-900       0938      
+11    Pilot_231                 AA2920     AUS→MSP         MCDONNELL DOUGLAS MD-90 1006      
+12    Pilot_4                   AA2998     IAH→CLT         BOEING 777-200       2053      
+13    Pilot_133                 AA3417     MSP→TPA         BOEING 777-200       0404      
+14    Pilot_234                 AA3492     TPA→EWR         BOEING 787-9         0021      
+15    Pilot_242                 AA3495     AUS→BWI         AIRBUS A320-200      2110      
+16    Pilot_47                  AA3686     FLL→PHX         BOMBARDIER CRJ-700   0906      
+17    Pilot_35                  AA3944     BWI→MSP         AIRBUS A319-100      2024      
+18    Pilot_14                  AA4939     DFW→SLC         BOEING 777-300       0054      
+19    Pilot_21                  AA4970     PHX→TPA         AIRBUS A319-100      0321      
+20    Pilot_187                 AA5357     FLL→DCA         EMBRAER E190         1423      
+21    Pilot_100                 AA5434     MIA→PHL         AIRBUS A330-200      0622      
+22    Pilot_201                 AA5445     ORD→DFW         BOEING 737-800       0208      
+23    Pilot_51                  AA5540     LAS→MDW         BOMBARDIER CRJ-200   0823      
+24    Pilot_173                 AA5905     DCA→BOS         BOEING 777-200       1856      
+25    Pilot_54                  AA6286     LGA→AUS         EMBRAER ERJ-190      0932      
+26    Pilot_176                 AA7113     EWR→FLL         BOEING 737 MAX 8     0803      
+27    Pilot_109                 AA7131     LGA→STL         MCDONNELL DOUGLAS MD-80 0055      
+28    Pilot_57                  AA7242     DAL→STL         AIRBUS A330-300      0707      
+29    Pilot_39                  AA7345     BWI→AUS         EMBRAER E190         2152      
+30    Pilot_29                  AA7369     SLC→EWR         AIRBUS A320-200      1416      
+31    Pilot_112                 AA8083     FLL→LAX         AIRBUS A319-100      0147      
+32    Pilot_90                  AA8274     STL→PDX         EMBRAER E175         1604      
+33    Pilot_160                 AA8289     DFW→ORD         BOEING 737-900       1740      
+34    Pilot_227                 AA8517     DTW→SLC         AIRBUS A321-200      1838      
+35    Pilot_171                 AA9129     BWI→AUS         AIRBUS A330-200      1540      
+36    Pilot_83                  AA9142     PDX→ORD         AIRBUS A320-200      0145      
+37    Pilot_197                 AA9221     STL→DFW         BOEING 777-300       1859      
+38    Pilot_193                 AA9741     MSP→MCO         MCDONNELL DOUGLAS MD-90 0503      
+39    Pilot_33                  AA9905     CLT→IAH         BOEING 777-300       0632      
+40    Pilot_122                 AS1097     SAN→DEN         BOEING 737-700       0513      
+41    Pilot_152                 AS1413     MSP→TPA         AIRBUS A319-100      1042      
+42    Pilot_2                   AS2459     SAN→LAS         BOMBARDIER CRJ-200   1345      
+43    Pilot_205                 AS2751     ATL→DAL         AIRBUS A321-200      1325      
+44    Pilot_87                  AS2911     ATL→MIA         BOEING 787-8         0633      
+45    Pilot_42                  AS3001     ATL→LAS         BOMBARDIER CRJ-200   2328      
+46    Pilot_146                 AS3327     BOS→AUS         BOEING 737-800       2139      
+47    Pilot_159                 AS4267     DEN→SEA         AIRBUS A350-900      0040      
+48    Pilot_213                 AS4688     DTW→SLC         BOEING 787-8         1223      
+49    Pilot_104                 AS5072     SAN→DCA         MCDONNELL DOUGLAS MD-88 1132      
+50    Pilot_150                 AS5107     MSP→MDW         BOEING 737 MAX 8     0602      
+51    Pilot_101                 AS5117     FLL→MSP         BOEING 787-9         0919      
+52    Pilot_73                  AS5324     ORD→LGA         AIRBUS A330-200      0141      
+53    Pilot_88                  AS5537     DTW→FLL         AIRBUS A330-200      0504      
+54    Pilot_194                 AS6792     DEN→STL         BOEING 737-800       0811      
+55    Pilot_121                 AS6960     CLT→PHX         AIRBUS A330-300      0036      
+56    Pilot_161                 AS7050     DCA→LAX         BOEING 737 MAX 8     0138      
+57    Pilot_19                  AS7404     LAX→BWI         BOEING 787-8         1519      
+58    Pilot_1                   AS7712     DTW→MSP         BOEING 777-300       1408      
+59    Pilot_179                 AS7812     SLC→LAX         BOEING 787-8         1258      
+60    Pilot_91                  AS7891     LAX→SLC         EMBRAER E190         2149      
+61    Pilot_115                 AS7972     STL→TPA         AIRBUS A320-200      0745      
+62    Pilot_125                 AS8312     MSP→SFO         AIRBUS A321-200      1751      
+63    Pilot_124                 AS8387     PHL→CLT         EMBRAER ERJ-175      2304      
+64    Pilot_119                 AS8432     PHL→FLL         AIRBUS A330-300      0330      
+65    Pilot_222                 AS8718     TPA→CLT         EMBRAER E175         1640      
+66    Pilot_69                  AS8768     DFW→CLT         AIRBUS A330-300      0838      
+67    Pilot_68                  AS9039     PHL→STL         AIRBUS A319-100      1553      
+68    Pilot_71                  AS9399     ORD→SEA         EMBRAER ERJ-175      0106      
+69    Pilot_61                  AS9503     DCA→FLL         BOEING 787-8         1553      
+70    Pilot_153                 AS9765     AUS→FLL         AIRBUS A350-900      0308      
+71    Pilot_45                  B61138     SLC→STL         BOEING 737-800       1250      
+72    Pilot_250                 B61841     LAS→BOS         BOEING 737-800       0500      
+73    Pilot_183                 B62067     DTW→LAS         AIRBUS A320-200      2300      
+74    Pilot_191                 B62417     TPA→BOS         MCDONNELL DOUGLAS MD-88 0243      
+75    Pilot_163                 B63325     MDW→BWI         EMBRAER E190         1549      
+76    Pilot_72                  B63385     LGA→FLL         EMBRAER ERJ-175      0928      
+77    Pilot_169                 B63505     PHX→DTW         AIRBUS A350-900      2141      
+78    Pilot_180                 B64577     LAX→CLT         BOEING 787-9         0037      
+79    Pilot_74                  B64648     FLL→MIA         AIRBUS A319-100      0448      
+80    Pilot_149                 B64715     PHL→EWR         EMBRAER E190         2106      
+81    Pilot_147                 B65389     FLL→SEA         AIRBUS A350-900      0342      
+82    Pilot_230                 B65973     BWI→LAS         AIRBUS A330-300      0807      
+83    Pilot_228                 B66154     AUS→SLC         AIRBUS A321-200      0835      
+84    Pilot_198                 B66157     IAH→MIA         BOMBARDIER CRJ-900   1911      
+85    Pilot_78                  B66343     DTW→DFW         EMBRAER E190         0354      
+86    Pilot_116                 B66530     MCO→DTW         AIRBUS A319-100      0446      
+87    Pilot_249                 B66753     DEN→LAS         AIRBUS A330-200      0051      
+88    Pilot_182                 B67013     DAL→STL         AIRBUS A330-200      0228      
+89    Pilot_189                 B67192     DFW→TPA         AIRBUS A321-200      0023      
+90    Pilot_34                  B67856     PHX→BOS         EMBRAER E175         1454      
+91    Pilot_9                   B67859     SLC→LAX         BOMBARDIER CRJ-700   1324      
+92    Pilot_53                  B67942     MIA→BWI         AIRBUS A330-300      0948      
+93    Pilot_162                 B67951     STL→DCA         BOMBARDIER CRJ-700   1736      
+94    Pilot_141                 B68935     PHL→MSP         BOMBARDIER CRJ-700   0425      
+95    Pilot_28                  B69463     FLL→TPA         AIRBUS A330-200      0100      
+96    Pilot_63                  B69778     MCO→DCA         AIRBUS A330-300      0330      
+97    Pilot_192                 DL1045     SAN→DAL         BOMBARDIER CRJ-700   1708      
+98    Pilot_188                 DL1353     FLL→STL         BOEING 737-900       0007      
+99    Pilot_3                   DL1424     SFO→FLL         AIRBUS A320-200      0652      
+100   Pilot_64                  DL1542     SLC→FLL         AIRBUS A321-200      0521      
+101   Pilot_18                  DL1552     SEA→MSP         BOMBARDIER CRJ-900   0935      
+102   Pilot_135                 DL1861     FLL→SLC         EMBRAER E190         0731      
+103   Pilot_38                  DL2183     IAH→FLL         AIRBUS A330-200      0013      
+104   Pilot_221                 DL2767     DAL→EWR         BOEING 737 MAX 8     1741      
+105   Pilot_56                  DL2870     TPA→MIA         AIRBUS A319-100      1842      
+106   Pilot_127                 DL3051     LAX→PHL         EMBRAER ERJ-190      0131      
+107   Pilot_96                  DL3192     STL→FLL         BOEING 737-900       2220      
+108   Pilot_11                  DL3268     PDX→TPA         EMBRAER E190         1342      
+109   Pilot_102                 DL3645     STL→MCO         BOEING 777-200       0143      
+110   Pilot_143                 DL3679     MSP→MCO         AIRBUS A330-300      1832      
+111   Pilot_46                  DL3687     AUS→MDW         BOMBARDIER CRJ-700   1332      
+112   Pilot_224                 DL3902     LGA→SAN         BOMBARDIER CRJ-900   1520      
+113   Pilot_239                 DL3966     CLT→FLL         AIRBUS A330-300      0133      
+114   Pilot_55                  DL5017     DEN→SAN         AIRBUS A330-200      2107      
+115   Pilot_174                 DL5045     SAN→LAS         BOEING 787-9         2306      
+116   Pilot_13                  DL5266     DCA→SFO         MCDONNELL DOUGLAS MD-88 1817      
+117   Pilot_58                  DL6345     DCA→MIA         EMBRAER ERJ-175      1206      
+118   Pilot_25                  DL8286     SAN→PHX         BOEING 737 MAX 8     2215      
+119   Pilot_60                  DL8651     DAL→CLT         BOEING 737-900       0616      
+120   Pilot_93                  DL8972     PHX→MCO         EMBRAER ERJ-190      0801      
+121   Pilot_166                 DL9046     ORD→LAX         BOEING 737 MAX 8     1258      
+122   Pilot_94                  DL9103     DTW→EWR         EMBRAER E190         1419      
+123   Pilot_59                  DL9701     PDX→TPA         EMBRAER ERJ-175      0445      
+124   Pilot_237                 DL9806     TPA→BWI         AIRBUS A321-200      0115      
+125   Pilot_139                 DL9856     PHX→MCO         AIRBUS A350-900      2242      
+126   Pilot_168                 F92236     LAS→MDW         BOMBARDIER CRJ-200   0600      
+127   Pilot_177                 F92294     BOS→BWI         AIRBUS A330-300      0053      
+128   Pilot_89                  F92367     BOS→FLL         AIRBUS A330-200      1038      
+129   Pilot_76                  F92436     SLC→TPA         BOEING 787-9         0053      
+130   Pilot_209                 F92782     DAL→BOS         BOEING 737 MAX 8     1952      
+131   Pilot_113                 F93094     MIA→PHX         AIRBUS A319-100      0645      
+132   Pilot_65                  F93138     EWR→STL         BOEING 737-900       2317      
+133   Pilot_140                 F93367     DAL→MCO         BOEING 737 MAX 8     1652      
+134   Pilot_23                  F93397     TPA→EWR         AIRBUS A320-200      0809      
+135   Pilot_97                  F93464     MIA→DFW         BOMBARDIER CRJ-900   1408      
+136   Pilot_92                  F94461     IAH→SAN         AIRBUS A350-900      1215      
+137   Pilot_50                  F95380     BOS→DEN         BOEING 737 MAX 8     1117      
+138   Pilot_148                 F95664     TPA→LAX         AIRBUS A319-100      0446      
+139   Pilot_17                  F95815     SAN→DFW         BOMBARDIER CRJ-200   0600      
+140   Pilot_235                 F95883     ATL→LAS         EMBRAER E190         0322      
+141   Pilot_196                 F96164     LAS→DCA         AIRBUS A330-300      2153      
+142   Pilot_40                  F96602     MDW→PHL         BOEING 787-8         1342      
+143   Pilot_219                 F96826     DTW→FLL         BOMBARDIER CRJ-200   0850      
+144   Pilot_204                 F97572     IAH→DCA         MCDONNELL DOUGLAS MD-80 1408      
+145   Pilot_62                  F97665     CLT→SAN         BOMBARDIER CRJ-900   0858      
+146   Pilot_185                 F97894     SAN→STL         BOEING 737-900       0222      
+147   Pilot_31                  F98003     MDW→AUS         MCDONNELL DOUGLAS MD-88 2105      
+148   Pilot_156                 F98171     IAH→DEN         BOEING 787-9         0548      
+149   Pilot_243                 F98274     STL→DFW         EMBRAER E190         0742      
+150   Pilot_210                 F98351     ORD→STL         AIRBUS A320-200      1510      
+151   Pilot_117                 F98657     SFO→PDX         AIRBUS A321-200      1712      
+152   Pilot_86                  F98664     AUS→PHL         BOEING 777-300       0833      
+153   Pilot_7                   F98674     LAX→MCO         AIRBUS A330-200      2123      
+154   Pilot_15                  F99126     PHL→MIA         MCDONNELL DOUGLAS MD-80 2150      
+155   Pilot_108                 F99369     SEA→PHL         EMBRAER E175         1246      
+156   Pilot_12                  F99908     MIA→LAX         AIRBUS A350-900      0815      
+157   Pilot_48                  F99971     SFO→DCA         BOEING 737-900       1918      
+158   Pilot_203                 NK1527     MDW→MSP         BOEING 737-800       1944      
+159   Pilot_36                  NK1551     ATL→PDX         AIRBUS A321-200      1647      
+160   Pilot_66                  NK1756     PDX→MCO         BOEING 787-9         0627      
+161   Pilot_120                 NK1830     PDX→LGA         EMBRAER E175         1703      
+162   Pilot_111                 NK2109     BOS→DAL         EMBRAER E175         0106      
+163   Pilot_195                 NK2239     ORD→ATL         BOEING 737-800       0305      
+164   Pilot_84                  NK2276     DTW→SAN         AIRBUS A321-200      0104      
+165   Pilot_22                  NK2832     LAS→ATL         BOEING 777-300       2317      
+166   Pilot_244                 NK2863     PHL→SAN         BOEING 737-700       1123      
+167   Pilot_70                  NK2895     IAH→SFO         AIRBUS A319-100      2354      
+168   Pilot_158                 NK3076     ORD→BOS         BOEING 737-800       0813      
+169   Pilot_79                  NK3423     LAX→DFW         MCDONNELL DOUGLAS MD-88 2124      
+170   Pilot_95                  NK4100     IAH→MSP         AIRBUS A350-900      1627      
+171   Pilot_170                 NK4121     IAH→MDW         BOEING 777-300       1042      
+172   Pilot_5                   NK4806     SFO→DTW         BOEING 737-800       0731      
+173   Pilot_233                 NK4841     EWR→DCA         EMBRAER E190         1704      
+174   Pilot_30                  NK5078     DEN→MCO         BOEING 787-9         1813      
+175   Pilot_172                 NK5120     PHL→SAN         AIRBUS A319-100      1541      
+176   Pilot_6                   NK5479     AUS→DEN         BOEING 737 MAX 8     0313      
+177   Pilot_246                 NK5572     TPA→SLC         AIRBUS A319-100      0923      
+178   Pilot_225                 NK5638     AUS→DCA         AIRBUS A320-200      1347      
+179   Pilot_154                 NK6236     FLL→PDX         EMBRAER ERJ-190      1323      
+180   Pilot_118                 NK6290     DCA→SFO         BOMBARDIER CRJ-200   0419      
+181   Pilot_44                  NK6614     DAL→STL         BOEING 737 MAX 8     2115      
+182   Pilot_114                 NK6760     DEN→PDX         AIRBUS A350-900      1818      
+183   Pilot_165                 NK7216     SEA→DAL         EMBRAER E175         1137      
+184   Pilot_126                 NK7288     FLL→STL         AIRBUS A330-300      1620      
+185   Pilot_26                  NK7936     SFO→FLL         BOMBARDIER CRJ-700   1141      
+186   Pilot_212                 NK8232     PHX→PDX         EMBRAER ERJ-190      1233      
+187   Pilot_155                 NK8362     SAN→STL         MCDONNELL DOUGLAS MD-80 0648      
+188   Pilot_232                 NK8977     BOS→PDX         AIRBUS A350-900      2136      
+189   Pilot_186                 NK9159     SEA→DAL         EMBRAER E175         0843      
+190   Pilot_241                 NK9575     PDX→IAH         AIRBUS A320-200      0418      
+191   Pilot_151                 NK9778     SFO→EWR         BOMBARDIER CRJ-200   1147      
+192   Pilot_99                  UA1035     PHX→SAN         BOEING 737-900       0802      
+193   Pilot_16                  UA1444     AUS→SEA         EMBRAER ERJ-190      0246      
+194   Pilot_49                  UA1760     SLC→LAX         BOEING 737-900       1559      
+195   Pilot_216                 UA1848     EWR→BWI         AIRBUS A320-200      1822      
+196   Pilot_131                 UA2071     DFW→PHL         MCDONNELL DOUGLAS MD-80 0948      
+197   Pilot_77                  UA3061     DTW→PDX         BOEING 777-200       1404      
+198   Pilot_142                 UA3270     FLL→ORD         AIRBUS A330-300      1551      
+199   Pilot_215                 UA3311     CLT→EWR         BOEING 737-700       2143      
+200   Pilot_37                  UA3779     TPA→EWR         AIRBUS A330-300      0129      
+201   Pilot_24                  UA3831     DTW→STL         EMBRAER E175         1133      
+202   Pilot_247                 UA4356     IAH→FLL         BOEING 737-800       1156      
+203   Pilot_240                 UA4371     LGA→IAH         BOMBARDIER CRJ-700   0538      
+204   Pilot_144                 UA4875     MDW→ATL         BOEING 737-900       1103      
+205   Pilot_206                 UA5103     PHL→DTW         BOMBARDIER CRJ-200   1710      
+206   Pilot_167                 UA5170     MSP→PHL         BOEING 737-800       1116      
+207   Pilot_202                 UA5683     SFO→SEA         BOEING 777-200       1802      
+208   Pilot_130                 UA5756     DFW→EWR         BOEING 777-300       0750      
+209   Pilot_226                 UA6726     LAX→MSP         AIRBUS A350-900      2123      
+210   Pilot_208                 UA7097     BWI→DFW         EMBRAER ERJ-175      0220      
+211   Pilot_175                 UA7523     STL→SAN         BOEING 777-200       0815      
+212   Pilot_229                 UA7918     MCO→CLT         EMBRAER E175         1609      
+213   Pilot_218                 UA7928     ATL→MDW         AIRBUS A350-900      0850      
+214   Pilot_132                 UA8306     MCO→SFO         BOEING 737-700       0254      
+215   Pilot_103                 UA8454     LGA→MCO         AIRBUS A330-200      0851      
+216   Pilot_32                  UA8515     BOS→MIA         BOEING 787-8         1119      
+217   Pilot_85                  UA8589     DCA→SAN         AIRBUS A321-200      0546      
+218   Pilot_128                 UA9223     SLC→MDW         BOEING 737-900       2218      
+219   Pilot_238                 UA9747     BWI→LAX         EMBRAER ERJ-190      1507      
+220   Pilot_20                  WN1235     MDW→SAN         BOEING 777-300       0814      
+221   Pilot_245                 WN1239     ATL→DCA         AIRBUS A330-300      0732      
+222   Pilot_145                 WN1497     MDW→PHX         BOEING 737 MAX 8     1356      
+223   Pilot_207                 WN1734     CLT→ORD         MCDONNELL DOUGLAS MD-88 1704      
+224   Pilot_10                  WN2220     ORD→CLT         BOMBARDIER CRJ-900   0554      
+225   Pilot_80                  WN2267     ATL→MDW         AIRBUS A350-900      1143      
+226   Pilot_157                 WN2340     MIA→CLT         AIRBUS A321-200      0259      
+227   Pilot_41                  WN3015     BOS→LGA         BOEING 737-900       1630      
+228   Pilot_43                  WN3069     BOS→PHX         BOEING 737-800       0846      
+229   Pilot_138                 WN3103     IAH→SEA         AIRBUS A320-200      0621      
+230   Pilot_98                  WN3107     DAL→BOS         AIRBUS A321-200      0705      
+231   Pilot_107                 WN3200     IAH→CLT         EMBRAER ERJ-190      1525      
+232   Pilot_184                 WN3670     MSP→BOS         EMBRAER E175         0446      
+233   Pilot_67                  WN4006     DCA→LGA         EMBRAER ERJ-175      2008      
+234   Pilot_248                 WN4200     DAL→BOS         EMBRAER ERJ-175      0106      
+235   Pilot_52                  WN4246     SLC→BOS         MCDONNELL DOUGLAS MD-88 1238      
+236   Pilot_82                  WN4463     SEA→LGA         BOEING 787-9         0047      
+237   Pilot_200                 WN4576     PDX→DCA         AIRBUS A330-300      0119      
+238   Pilot_136                 WN4681     DAL→BOS         EMBRAER ERJ-190      1217      
+239   Pilot_27                  WN4999     LAX→DCA         BOEING 737-900       0533      
+240   Pilot_75                  WN5001     ATL→SFO         AIRBUS A330-200      2141      
+241   Pilot_199                 WN5767     SAN→SFO         BOEING 787-8         0459      
+242   Pilot_217                 WN6016     DFW→FLL         EMBRAER E175         0158      
+243   Pilot_110                 WN6073     LGA→DFW         BOMBARDIER CRJ-900   0627      
+244   Pilot_129                 WN6397     PDX→ORD         BOEING 737-700       0136      
+245   Pilot_134                 WN6555     MCO→IAH         EMBRAER ERJ-190      0336      
+246   Pilot_164                 WN6943     PHX→DCA         BOEING 787-8         0704      
+247   Pilot_106                 WN7387     LAX→SLC         BOEING 737 MAX 8     1715      
+248   Pilot_211                 WN9016     PHL→DCA         AIRBUS A330-200      2302      
+249   Pilot_81                  WN9032     AUS→FLL         BOEING 777-300       0708      
+250   Pilot_137                 WN9189     MDW→DTW         BOMBARDIER CRJ-200   2022      
+
+Total Assignments: 250
+
+================================================================================
+UNASSIGNED FLIGHTS
+================================================================================
+
+Flight     Route           Aircraft             Departure  Qualified Pilots
+--------------------------------------------------------------------------------
+WN9154     PDX→ATL         AIRBUS A320-200      2042       26             
+AS7783     FLL→PDX         BOEING 737-700       1540       22             
+NK2654     MDW→PHX         BOEING 777-200       0924       29             
+AA8791     MDW→STL         BOEING 777-300       0037       26             
+UA9624     DEN→EWR         BOEING 777-200       2055       29             
+NK3093     ATL→MCO         BOEING 777-200       0522       29             
+WN2415     DTW→EWR         BOEING 787-8         0746       20             
+UA2719     LGA→MCO         BOEING 787-8         0144       20             
+B64828     DEN→MDW         AIRBUS A330-200      0351       20             
+F96768     ORD→LAS         AIRBUS A321-200      0851       26             
+B66383     SLC→SFO         AIRBUS A330-300      0333       26             
+DL5092     SEA→SFO         BOEING 777-200       0936       29             
+WN2458     DTW→EWR         BOMBARDIER CRJ-700   1428       25             
+NK8263     LAX→EWR         AIRBUS A319-100      0813       25             
+AS2635     DEN→MIA         AIRBUS A321-200      1209       26             
+B64677     EWR→LAX         BOEING 787-9         0114       41             
+AS2120     TPA→ORD         AIRBUS A330-300      0434       26             
+AA2696     STL→SAN         BOEING 737-700       1028       22             
+WN5535     DFW→LAS         EMBRAER ERJ-190      0226       27             
+F92562     MIA→PDX         BOEING 737-700       1404       22             
+AS1802     ATL→SFO         AIRBUS A330-200      0136       20             
+F92995     DCA→DFW         AIRBUS A319-100      1619       25             
+B66014     MSP→EWR         AIRBUS A320-200      1816       26             
+AS5839     IAH→TPA         AIRBUS A320-200      1659       26             
+AS3818     MCO→AUS         BOEING 737-700       1457       22             
+UA1774     BWI→TPA         BOEING 777-200       2042       29             
+NK2116     PDX→AUS         EMBRAER E190         1956       35             
+UA1357     MCO→DFW         BOMBARDIER CRJ-200   2220       26             
+AA7243     MIA→PHL         BOEING 737-700       1624       22             
+F91743     SEA→ATL         BOEING 737-700       1205       22             
+WN9768     SLC→FLL         BOEING 787-9         1350       41             
+B61872     ATL→TPA         BOMBARDIER CRJ-700   0644       25             
+NK6912     SFO→LAX         BOEING 787-9         1013       41             
+AA3465     SLC→MIA         BOEING 737 MAX 8     1131       23             
+UA3646     DAL→STL         EMBRAER ERJ-190      1653       27             
+UA5258     ATL→SFO         AIRBUS A321-200      0342       26             
+DL9133     PDX→AUS         BOEING 737-900       0655       27             
+NK3739     CLT→FLL         AIRBUS A321-200      2128       26             
+AA6550     SFO→LGA         BOEING 787-8         2237       20             
+B67196     AUS→PDX         BOEING 737-700       0420       22             
+F92664     MSP→TPA         BOMBARDIER CRJ-200   1117       26             
+B66422     MCO→SLC         EMBRAER E190         1510       35             
+NK3959     ATL→MCO         BOMBARDIER CRJ-200   1329       26             
+AS1004     STL→AUS         BOEING 737-700       0817       22             
+UA4352     STL→FLL         BOMBARDIER CRJ-900   0725       24             
+B68781     STL→DTW         BOMBARDIER CRJ-900   0922       24             
+WN4948     BOS→PHX         BOEING 777-200       0535       29             
+WN6398     PHX→DTW         BOEING 787-9         2251       41             
+WN6441     ORD→BWI         EMBRAER ERJ-190      1005       27             
+AA6310     DAL→DFW         BOEING 737 MAX 8     1340       23             
+
+... and 700 more unassigned flights
+
+Total Unassigned: 750
+
+================================================================================
+END OF SCHEDULE
+================================================================================

@@ -1,0 +1,19 @@
+# Core Python libraries (usually included with Python)
+# No installation needed for: os, sys, time, subprocess, threading, glob, csv, json, re, math, random, collections
+
+# Computer Vision and Image Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# GUI and Visualization
+matplotlib>=3.7.0
+
+# Optional: Memory profiling (used in algorithm implementations)
+psutil>=5.9.0
+
+# Note: tkinter comes pre-installed with most Python distributions
+# If tkinter is missing, install it via your system package manager:
+# Ubuntu/Debian: sudo apt-get install python3-tk
+# Fedora: sudo dnf install python3-tkinter
+# macOS: tkinter is included with Python from python.org

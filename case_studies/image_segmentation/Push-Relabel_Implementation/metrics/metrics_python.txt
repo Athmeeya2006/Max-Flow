@@ -1,0 +1,35 @@
+======================================================================
+  IMAGE SEGMENTATION METRICS - PUSH-RELABEL (PYTHON)
+======================================================================
+
+Individual Image Results:
+----------------------------------------------------------------------
+Filename                       Dimensions      Time(s)      Max-Flow    
+----------------------------------------------------------------------
+Sheep.jpg                      80×53           13.047       277386      
+Football.jpg                   80×79           27.222       116131      
+Penguin.jpg                    80×53           4.092        288708      
+
+======================================================================
+  SUMMARY STATISTICS
+======================================================================
+
+Total images processed: 3
+Total processing time: 44.362 seconds
+Average time per image: 14.787 seconds
+Total pixels processed: 14,800
+Average pixels per image: 4,933
+
+Average Time Breakdown:
+  Graph construction: 0.593 seconds
+  Max-flow computation: 14.191 seconds
+  Min-cut extraction: 0.002 seconds
+
+Algorithm Details:
+  Name: Push-Relabel (Preflow-Push)
+  Method: Local discharge (FIFO vertex selection)
+  Optimization: Current-arc pointer + Gap Heuristic (optional)
+  Complexity: O(V^3) standard
+  Application: Min-Cut Max-Flow for Image Segmentation
+
+======================================================================

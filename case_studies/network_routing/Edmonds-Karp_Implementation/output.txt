@@ -1,0 +1,54 @@
+================================================================================
+NETWORK ROUTING - EDMONDS-KARP ALGORITHM
+================================================================================
+
+NETWORK TOPOLOGY
+--------------------------------------------------------------------------------
+Total Nodes: 1067
+Total Edges: 1082
+Source Node: SERVER_001
+Sink Nodes (Clients): 1000
+
+Node Distribution:
+  Access Switch: 50
+  Client: 1000
+  Core Router: 4
+  Distribution Switch: 10
+  Edge Router: 2
+  Server: 1
+
+Network Capacity:
+  Total Link Capacity: 324,000 Mbps (324.00 Gbps)
+  Average Link Capacity: 299.45 Mbps
+
+================================================================================
+MAXIMUM THROUGHPUT RESULT
+================================================================================
+
+Maximum Throughput: 20,000 Mbps
+Maximum Throughput: 20.00 Gbps
+Execution Time: 31.87 ms
+
+Network Utilization: 6.17%
+Available Capacity: 304,000 Mbps
+
+================================================================================
+NETWORK TOPOLOGY STRUCTURE
+================================================================================
+
+Hierarchical Network:
+  Server (1 node)
+    ↓
+  Edge Routers (2 nodes)
+    ↓
+  Core Routers (4 nodes)
+    ↓
+  Distribution Switches (10 nodes)
+    ↓
+  Access Switches (50 nodes)
+    ↓
+  Clients (1000 nodes)
+
+================================================================================
+END OF REPORT
+================================================================================

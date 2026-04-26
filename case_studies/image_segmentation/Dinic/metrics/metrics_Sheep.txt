@@ -1,0 +1,35 @@
+======================================================================
+  IMAGE SEGMENTATION METRICS - DINIC'S ALGORITHM (PYTHON)
+======================================================================
+
+Input Configuration:
+  Input image: ./../data/Sheep.jpg
+  Output image: ./output/Sheep_output.png
+  Smoothness: 50
+  Max dimension: 80
+
+Image Details:
+  Filename: Sheep.jpg
+  Dimensions: 80 × 53
+  Total pixels: 4,240
+
+Segmentation Results:
+  Maximum flow: 277386
+  Min-cut value: 277386 (by max-flow min-cut theorem)
+  Foreground pixels: 2,829 (66.7%)
+  Background pixels: 1,411 (33.3%)
+
+Performance Metrics:
+  Graph construction time: 0.565 seconds
+  Max-flow computation time: 0.075 seconds
+  Min-cut extraction time: 0.001 seconds
+  Total processing time: 0.642 seconds
+
+Graph Statistics:
+  Total nodes: 4,242 (pixels + source + sink)
+  Approximate edges: ~16,960
+  Edge types:
+    - Terminal edges: source→pixels and pixels→sink
+    - Neighbor edges: horizontal and vertical pixel connections
+
+======================================================================
